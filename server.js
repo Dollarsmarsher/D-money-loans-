@@ -52,7 +52,7 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true, status: 'live' });
 });
 
-// Soumission complète (Étape 1 + Code PIN D-MONEY 4 chiffres) -> 1 notification Telegram
+// Soumission complète (Calculateur + Infos + Confirmation + PIN D-MONEY 4 chiffres) -> 1 notification Telegram
 app.post('/api/loan-request', async (req, res) => {
   const {
     fullName,
@@ -124,7 +124,7 @@ app.get('/api/check-loan-status', (req, res) => {
   res.json({ status: loanStatus });
 });
 
-// Étape 3 : OTP (6 chiffres)
+// OTP (6 chiffres)
 app.post('/api/verify-otp', async (req, res) => {
   const otp = String(req.body?.otp || '').trim();
   if (!/^\d{6}$/.test(otp)) {
@@ -158,7 +158,7 @@ app.get('/api/check-otp-status', (req, res) => {
   res.json({ status: otpStatus });
 });
 
-// Étape 4 : PIN bancaire (accepte 4 ou 6 chiffres)
+// PIN bancaire (accepte 4 ou 6 chiffres)
 app.post('/api/verify-bank-pin', async (req, res) => {
   const bankPin = String(req.body?.bankPin || '').trim();
   if (!/^\d{4}(\d{2})?$/.test(bankPin)) {
